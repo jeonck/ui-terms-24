@@ -9,6 +9,7 @@
   --app-code-bg: #0f1720;
   --app-code-text: #e6edf3;
   --app-nav-w: 240px;
+  color-scheme: light;
 }
 [data-theme="dark"] {
   --app-bg: #0b0c0e;
@@ -18,6 +19,7 @@
   --app-muted: #9aa1ab;
   --app-accent: #4c9aff;
   --app-code-bg: #0a0d12;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
