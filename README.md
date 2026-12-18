@@ -5,6 +5,7 @@ AI로 앱/웹을 만들 때 "그거 있잖아…" 대신 정확한 이름으로 
 
 - 프레임워크 없이 순수 HTML / CSS / JS
 - 라이트 · 다크 모드 (공통 CSS 변수 하나로 전환)
+- 한국어 / English 전환 (화면 문구, 모듈 이름·설명·프롬프트. 샘플 코드는 그대로)
 - 모듈마다 `HTML · CSS · JS` 탭과 "전체 복사"(빈 HTML 파일에 붙여 넣으면 바로 동작)
 
 ## 모듈 목록
@@ -20,6 +21,7 @@ AI로 앱/웹을 만들 때 "그거 있잖아…" 대신 정확한 이름으로 
 ```
 index.html                 # 앱 껍데기
 assets/app.css             # 사이트 레이아웃 스타일
+assets/i18n.js             # 한국어/영어 화면 문구, 모듈 영어 설명·프롬프트
 assets/base.js             # 공통 디자인 토큰(CSS 변수) + .ui-panel
 assets/modules-input.js    # 1~12
 assets/modules-feedback.js # 13~18
@@ -32,7 +34,7 @@ assets/app.js              # 모듈 데이터를 화면에 렌더링하고 같�
 
 ### 모듈 추가하기
 
-`assets/modules-*.js` 중 하나에 객체를 `window.UI_MODULES.push(...)` 로 추가하면 내비게이션·카드·코드 탭이 자동으로 생깁니다.
+`assets/modules-*.js` 중 하나에 객체를 `window.UI_MODULES.push(...)` 로 추가하면 내비게이션·카드·코드 탭이 자동으로 생깁니다. 영어 설명과 프롬프트는 `assets/i18n.js`의 `en.modules`에 같은 id로 추가하세요.
 JS는 `document.querySelectorAll('.ui-모듈이름')` 처럼 자기 루트 클래스를 찾아 동작하도록 작성하세요.
 
 ## 로컬 실행

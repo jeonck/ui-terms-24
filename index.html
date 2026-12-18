@@ -14,65 +14,70 @@
       try { saved = localStorage.getItem('ui24-theme'); } catch (e) { /* 저장소를 못 쓰는 환경 */ }
       var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      var lang = null;
+      try { lang = localStorage.getItem('ui24-lang'); } catch (e) { /* 저장소를 못 쓰는 환경 */ }
+      if (lang !== 'ko' && lang !== 'en') lang = /^ko/i.test(navigator.language || '') ? 'ko' : (navigator.language ? 'en' : 'ko');
+      document.documentElement.setAttribute('lang', lang);
     })();
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
 
   <header class="topbar">
     <a class="brand" href="#top">
       <span class="brand-logo" aria-hidden="true">🧩</span>
-      <span><b>UI 용어 24</b><small>모듈 샘플 & 코드 레퍼런스</small></span>
+      <span><b data-i18n="brandTitle">UI 용어 24</b><small data-i18n="brandSub">모듈 샘플 & 코드 레퍼런스</small></span>
     </a>
     <div class="topbar-actions">
       <label class="search">
-        <span class="sr-only">모듈 검색</span>
+        <span class="sr-only" data-i18n="searchLabel">모듈 검색</span>
         <input id="search" type="search" placeholder="검색: 토스트, Slider, 날짜…" autocomplete="off">
       </label>
+      <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-label="Switch to English">EN</button>
       <button id="theme-toggle" class="icon-btn" type="button" aria-label="다크 모드로 전환">🌙</button>
     </div>
   </header>
 
   <div class="layout">
-    <nav class="sidenav" aria-label="모듈 목록" id="sidenav"></nav>
+    <nav class="sidenav" aria-label="모듈 목록" id="sidenav" data-i18n-aria="navLabel"></nav>
 
     <main id="main">
       <section class="hero" id="top">
-        <p class="eyebrow">AI로 앱/웹 만들 때 바로 쓰는</p>
-        <h1>24가지 대표 UX/UI 컴포넌트</h1>
-        <p class="lead">
+        <p class="eyebrow" data-i18n="eyebrow">AI로 앱/웹 만들 때 바로 쓰는</p>
+        <h1 data-i18n="heroTitle">24가지 대표 UX/UI 컴포넌트</h1>
+        <p class="lead" data-i18n-html="heroLead">
           "왜 그거 있잖아, 슬롯머신처럼 날짜 고르는 거" 대신 <strong>"타임 피커"</strong>라고 말하면 됩니다.
           각 모듈은 실제로 동작하는 샘플, AI에게 그대로 붙여 넣을 프롬프트 예시, 복사해서 쓸 수 있는 HTML · CSS · JS 코드로 구성돼 있어요.
           오른쪽 위 버튼으로 라이트/다크 모드를 바꿔 볼 수 있어요.
         </p>
         <div class="hero-meta">
-          <span>프레임워크 없이 순수 HTML/CSS/JS</span>
-          <span>라이트 · 다크 모드</span>
-          <span>키보드 · 스크린리더 고려</span>
+          <span data-i18n="meta1">프레임워크 없이 순수 HTML/CSS/JS</span>
+          <span data-i18n="meta2">라이트 · 다크 모드</span>
+          <span data-i18n="meta3">키보드 · 스크린리더 고려</span>
         </div>
       </section>
 
       <section class="base-card" aria-labelledby="base-title">
         <div class="base-head">
           <div>
-            <h2 id="base-title">0. 공통 디자인 토큰</h2>
-            <p>모든 모듈이 이 CSS 변수와 <code>.ui-panel</code> 스타일을 씁니다. 모듈 코드를 가져갈 때 함께 넣으세요.</p>
+            <h2 id="base-title" data-i18n="baseTitle">0. 공통 디자인 토큰</h2>
+            <p data-i18n-html="baseDesc">모든 모듈이 이 CSS 변수와 <code>.ui-panel</code> 스타일을 씁니다. 모듈 코드를 가져갈 때 함께 넣으세요.</p>
           </div>
-          <button type="button" class="copy-btn" data-copy="base">CSS 복사</button>
+          <button type="button" class="copy-btn" data-copy="base" data-i18n="copyCss">CSS 복사</button>
         </div>
         <details class="code-wrap">
-          <summary>코드 보기</summary>
+          <summary data-i18n="showCode">코드 보기</summary>
           <pre class="code"><code id="base-code"></code></pre>
         </details>
       </section>
 
       <div id="groups"></div>
 
-      <p class="empty" id="empty" hidden>검색 결과가 없어요. 다른 이름으로 찾아보세요.</p>
+      <p class="empty" id="empty" hidden data-i18n="empty">검색 결과가 없어요. 다른 이름으로 찾아보세요.</p>
 
       <footer class="footer">
-        <p>
+        <p data-i18n-html="footer">
           용어 목록 출처: <a href="https://www.threads.com/@hoodi_ux/post/DhC972YiRyM" target="_blank" rel="noopener">Threads @hoodi_ux 게시물</a>의 24가지 UX/UI 디자인 용어.
           샘플과 코드는 이 사이트에서 새로 구현했어요.
         </p>
@@ -82,6 +87,7 @@
 
   <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/i18n.js"></script>
   <script src="assets/base.js"></script>
   <script src="assets/modules-input.js"></script>
   <script src="assets/modules-feedback.js"></script>
